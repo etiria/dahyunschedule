@@ -222,9 +222,9 @@ export default function ExamLabelPage({ params }: { params: { id: string } }) {
   const focused = images[focus];
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex min-h-screen flex-col lg:h-screen">
       {/* header */}
-      <header className="flex items-center gap-3 border-b border-neutral-800 px-4 py-2.5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-neutral-800 px-4 py-2.5 sm:gap-3">
         <Link href="/label" className="text-sm text-neutral-400 hover:text-neutral-100">← 목록</Link>
         <span className="font-mono text-sm">{examId}</span>
         <div className="flex-1" />
@@ -242,9 +242,9 @@ export default function ExamLabelPage({ params }: { params: { id: string } }) {
         </button>
       </header>
 
-      <div className="flex min-h-0 flex-1">
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         {/* left: focused image + grid */}
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-w-0 flex-col h-[55vh] lg:h-auto lg:flex-1">
           <div className="flex min-h-0 flex-1 items-center justify-center bg-black">
             {focused ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -253,7 +253,7 @@ export default function ExamLabelPage({ params }: { params: { id: string } }) {
               <span className="text-sm text-neutral-600">{loaded ? "이미지 없음" : "불러오는 중…"}</span>
             )}
           </div>
-          <div className="grid grid-cols-8 gap-1 overflow-y-auto border-t border-neutral-800 p-2" style={{ maxHeight: "34%" }}>
+          <div className="grid grid-cols-5 gap-1 overflow-y-auto border-t border-neutral-800 p-2 sm:grid-cols-8" style={{ maxHeight: "34%" }}>
             {images.map((im, i) => {
               const l = imgLabels[im.imageId] || {};
               const badge = l.site
@@ -295,7 +295,7 @@ export default function ExamLabelPage({ params }: { params: { id: string } }) {
         </div>
 
         {/* right: labeling panel */}
-        <aside className="w-[340px] shrink-0 overflow-y-auto border-l border-neutral-800 p-4">
+        <aside className="w-full shrink-0 overflow-y-auto border-t border-neutral-800 p-4 lg:w-[340px] lg:border-l lg:border-t-0">
           {/* per-image: localization */}
           <section className="mb-5">
             <h3 className="mb-2 text-xs uppercase tracking-wide text-neutral-500">
